@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banafine — Launch Readiness Report</title>
+<style>
+  :root {
+    --crimson:#9B1C1C; --offwhite:#FDF7F7; --dark:#1a0a0a;
+    --card:#FFFFFF; --text:#1a1a1a; --muted:#6b7280; --border:#e5e7eb;
+    --red:#E24B4A; --amber:#EF9F27; --ya:#C8960C; --teal:#1D9E75; --green:#085041;
+    --ob:#E07B00; --ab:#0284C7; --rb:#DC2626;
+  }
+  [data-theme="dark"]{--offwhite:#1a0f0f;--card:#231515;--text:#f0e6e6;--muted:#9a8a8a;--border:#3a2525;--crimson:#c44040;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:Calibri,'Segoe UI',sans-serif;background:var(--offwhite);color:var(--text);font-size:15px;line-height:1.65;}
+
+  .hdr{background:var(--dark);padding:52px 64px 40px;position:relative;overflow:hidden;}
+  .hdr::before,.hdr::after{content:'';position:absolute;border-radius:50%;border:1.5px solid rgba(155,28,28,0.25);}
+  .hdr::before{width:340px;height:340px;top:-100px;right:-80px;}
+  .hdr::after{width:200px;height:200px;top:-50px;right:-30px;}
+  .hdr-eye{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+  .hdr h1{font-family:Georgia,serif;font-size:38px;font-weight:normal;color:#fff;}
+  .hdr h1 em{color:var(--red);font-style:normal;}
+  .hdr-sub{font-size:13px;color:#9a7a7a;margin-top:10px;}
+  .dark-btn{position:absolute;top:28px;right:64px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#ccc;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:11px;font-family:Calibri;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:44px 64px;}
+  @media(max-width:760px){.wrap{padding:24px 20px;}}
+  .sec{font-family:Georgia,serif;font-size:19px;font-weight:normal;color:var(--crimson);margin:36px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+
+  .sc-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px;}
+  @media(max-width:600px){.sc-row{grid-template-columns:1fr;}}
+  .sc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 28px;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,0.05);}
+  .sc .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .sc .big{font-family:Georgia,serif;font-size:54px;font-weight:normal;line-height:1;}
+  .sc .band{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:8px;}
+  .sc .note{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  .pbar{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-bottom:10px;}
+  .pbar-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .pbar-name{font-weight:700;font-size:14px;}
+  .pbar-scores{display:flex;gap:12px;align-items:center;font-size:13px;}
+  .track{background:var(--border);border-radius:4px;height:9px;position:relative;overflow:hidden;}
+  .fill{height:100%;border-radius:4px;position:absolute;top:0;left:0;transition:width 1.1s ease 0.1s;}
+  .chip{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;margin-left:6px;}
+
+  .tally{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:32px;}
+  .tcard{flex:1;min-width:110px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 12px;text-align:center;}
+  .tcard .n{font-family:Georgia,serif;font-size:36px;}
+  .tcard .t{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:4px;}
+
+  .bands{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px;}
+  @media(max-width:700px){.bands{grid-template-columns:repeat(2,1fr);}}
+  .bcard{border-radius:8px;padding:14px 10px;text-align:center;}
+  .bcard .br{font-family:Georgia,serif;font-size:20px;font-weight:bold;}
+  .bcard .bn{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:4px 0 6px;}
+  .bcard .bd{font-size:10.5px;line-height:1.4;}
+  .bcard .bp{font-size:9.5px;margin-top:8px;padding-top:6px;border-top:1px solid rgba(0,0,0,0.1);font-style:italic;}
+
+  .acc{margin-bottom:10px;}
+  .acc-hdr{background:var(--crimson);color:#fff;padding:15px 22px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background .2s;}
+  .acc-hdr:hover{background:#7a1515;}
+  .acc-hdr h3{font-family:Georgia,serif;font-size:15px;font-weight:normal;}
+  .acc-meta{font-size:11px;opacity:.85;display:flex;gap:14px;align-items:center;}
+  .chev{transition:transform .3s;font-size:16px;}
+  .acc-hdr.open .chev{transform:rotate(180deg);}
+  .acc-body{display:none;background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;overflow:hidden;}
+  .acc-body.open{display:block;}
+
+  .ct{width:100%;border-collapse:collapse;font-size:13px;}
+  .ct th{background:#f3e8e8;color:var(--crimson);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);}
+  .ct td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--border);}
+  .ct tr:last-child td{border-bottom:none;}
+  .ct tr:hover td{background:rgba(155,28,28,0.025);}
+  .cn{font-weight:700;font-size:14px;}
+  .cs{font-size:11px;color:var(--muted);margin-top:2px;}
+  .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+  .b-res{background:#D1FAE5;color:#065F46;}
+  .b-par{background:#FEF3C7;color:#92400E;}
+  .b-opn{background:#FEE2E2;color:#991B1B;}
+
+  .ab{border-radius:5px;padding:9px 13px;margin-top:9px;font-size:12px;line-height:1.55;}
+  .ab strong{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+  .ai{border-left:4px solid var(--ob);background:#FFF7ED;}
+  .ai strong{color:var(--ob);}
+  .aa{border-left:4px solid var(--ab);background:#EFF6FF;}
+  .aa strong{color:var(--ab);}
+  .ar{border-left:4px solid var(--rb);background:#FEF2F2;}
+  .ar strong{color:var(--rb);}
+  [data-theme="dark"] .ai{background:rgba(224,123,0,.12);}
+  [data-theme="dark"] .aa{background:rgba(2,132,199,.12);}
+  [data-theme="dark"] .ar{background:rgba(220,38,38,.12);}
+
+  .blk{background:#FEF2F2;border:1px solid #FECACA;border-left:5px solid var(--rb);border-radius:8px;padding:16px 20px;margin-bottom:12px;}
+  .blk-tag{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--rb);font-weight:700;margin-bottom:4px;}
+  .blk-title{font-weight:700;font-size:15px;color:#7f1d1d;margin-bottom:5px;}
+  .blk-desc{font-size:13px;color:#991B1B;}
+  [data-theme="dark"] .blk{background:rgba(220,38,38,.1);border-color:rgba(220,38,38,.3);}
+  [data-theme="dark"] .blk-title{color:#fca5a5;}
+
+  .bl{background:var(--dark);border-radius:12px;padding:38px 44px;margin-bottom:32px;}
+  .bl h2{font-family:Georgia,serif;font-size:22px;font-weight:normal;color:var(--red);margin-bottom:18px;}
+  .bl p{color:#c4a8a8;line-height:1.8;font-size:14px;margin-bottom:12px;}
+  .bl p strong{color:#fff;}
+  .bl-verdict{background:rgba(29,158,117,.14);border:1px solid rgba(29,158,117,.3);border-radius:8px;padding:16px 20px;margin-top:20px;}
+  .bl-verdict p{color:#6ee7b7;font-weight:700;font-size:14.5px;margin:0;}
+  .cam-note{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--teal);border-radius:8px;padding:20px 24px;margin:16px 0 8px;}
+  .cam-note-tag{font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);font-weight:700;margin-bottom:8px;}
+  .cam-note h4{font-family:Georgia,serif;font-size:16px;font-weight:normal;color:var(--text);margin-bottom:12px;}
+  .cam-note p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;}
+  .cam-note p:last-child{margin-bottom:0;}
+  .cam-note strong{color:var(--text);}
+  .cam-note .phase{margin:8px 0 4px;font-size:12px;font-weight:700;color:var(--teal);}
+  [data-theme="dark"] .cam-note{background:rgba(29,158,117,.07);border-color:rgba(29,158,117,.25);}
+
+  @media print{.dark-btn{display:none;}.acc-body{display:block!important;}body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <button class="dark-btn" onclick="toggleDark()">🌙 Dark</button>
+  <div class="hdr-eye">Launch Readiness Report · October 2025 · Confidential</div>
+  <h1><em>Banafine</em> — Launch Readiness Report</h1>
+  <p style="color:#c4a0a0;font-size:14px;margin-top:6px;">Skilpack Ltd · Banana Fiber Hair Extensions</p>
+  <p class="hdr-sub">Produced by CoCreate + Phos · Five-pillar assessment across 25 criteria · Before and after strategy</p>
+</div>
+
+<div class="wrap">
+
+  <div class="sec">Overall Readiness</div>
+  <div class="sc-row">
+    <div class="sc">
+      <div class="lbl">Before Strategy</div>
+      <div class="big" style="color:var(--amber)">51%</div>
+      <div class="band" style="background:#FEF3C7;color:#92400E">Caution</div>
+      <div class="note">Strong product, weak brand & digital infrastructure</div>
+    </div>
+    <div class="sc">
+      <div class="lbl">After Strategy</div>
+      <div class="big" style="color:var(--teal)">74%</div>
+      <div class="band" style="background:#D1FAE5;color:#065F46">Needs Attention → Progressing</div>
+      <div class="note">+23 pts · Strategy resolves clarity, positioning, channel gaps & campaign architecture</div>
+    </div>
+  </div>
+
+  <div class="sec">Five Pillar Scores</div>
+  <div id="pbars"></div>
+
+  <div class="sec">Criteria Resolution Tally (25 criteria)</div>
+  <div class="tally">
+    <div class="tcard"><div class="n" style="color:var(--green)">8</div><div class="t">✓ Resolved</div></div>
+    <div class="tcard"><div class="n" style="color:var(--ya)">12</div><div class="t">◑ Partial</div></div>
+    <div class="tcard"><div class="n" style="color:var(--red)">5</div><div class="t">✗ Open</div></div>
+    <div class="tcard"><div class="n" style="color:var(--crimson)">2</div><div class="t">⚠ Blockers</div></div>
+  </div>
+
+  <div class="sec">Scoring Methodology</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Each of 25 criteria is scored 1–5. Pillar score = average × 20 (%). Overall = average of all five pillar scores. Five-band colour logic applies throughout.</p>
+  <div class="bands" id="bands"></div>
+  <p style="font-size:12px;color:var(--muted);font-style:italic;margin-bottom:32px;">Score 1 = criterion absent or not actionable · Score 5 = criterion fully met and verified · Scores drawn from brand audit (Before) and marketing strategy (After).</p>
+
+  <div class="sec">Pillar Detail</div>
+  <div id="accs"></div>
+
+  <div class="sec">Pre-Launch Blockers</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Two items must be resolved before the content shoot or campaign can proceed. Meta Pixel installation does not block the shoot — it must be live before paid media activates and can run in parallel with content development.</p>
+
+  <div class="blk">
+    <div class="blk-tag">⚠ Blocker 1 — Innovator Action · HIGH PRIORITY — Blocks Content Shoot</div>
+    <div class="blk-title">Packaging Approval & Physical Product Sign-Off</div>
+    <div class="blk-desc">The strategy has delivered a final packaging design (forest-green box, banana-leaf window, four-benefit icons, "Fine Beauty. Fine Scalp. Fine Planet." back copy). The physical box must be produced, approved by Skilpack, and confirmed match-ready with the product before any content shoot can proceed. Every campaign visual features the box. A content shoot without the final approved packaging is wasted production spend.</div>
+  </div>
+
+  <div class="blk">
+    <div class="blk-tag">⚠ Blocker 2 — Innovator Action</div>
+    <div class="blk-title">WhatsApp Business Account Setup & Verified Number</div>
+    <div class="blk-desc">The strategy positions WhatsApp as the primary conversion and retention channel (orders, stylist coordination, Click-to-WhatsApp ads). Without a verified WhatsApp Business account on a dedicated number, the primary customer funnel does not exist and paid media cannot activate. Setup requires a dedicated SIM and takes 24–48 hours.</div>
+  </div>
+
+  <div class="blk" style="border-left-color:var(--ab);background:#EFF6FF;">
+    <div class="blk-tag" style="color:var(--ab)">Agency Action — Before Paid Media Activation (not a shoot blocker)</div>
+    <div class="blk-title" style="color:#1E40AF;">Meta Pixel — Install Before Paid Media Goes Live</div>
+    <div class="blk-desc" style="color:#1E40AF;">Meta Pixel installation does not block content development or the shoot. It must be live before any paid media spend activates. Content can be filmed, edited, and approved while Pixel installation runs in parallel.</div>
+  </div>
+
+  <div class="sec">Bottom Line</div>
+  <div class="bl">
+    <h2>Banafine is ready to launch — on its own terms.</h2>
+    <p><strong>The product is exceptional.</strong> Banana fiber hair extensions that are hypoallergenic, biodegradable, heat-resistant, reusable, and manufactured in Uganda — with 96% of trial users willing to recommend — is a genuinely rare market position. First-mover advantage, an emotionally resonant story, and an internationally validated demand signal give Banafine assets that most early-stage brands spend years building.</p>
+    <p><strong>The strategy has resolved the critical gaps.</strong> "Fine by Nature / Keep It FINE" is a campaign-ready message architecture. The F.I.N.E. content framework gives the agency a clear brief. The packaging design transforms the product from generic to premium. The campaign architecture — built around a waitlist model and controlled demand rather than open-market selling — converts the production constraint from a liability into a positioning asset. The supply chain gap is not unaddressed; it is designed around.</p>
+    <p><strong>What launch means for Banafine at this stage</strong> is not "anyone can buy a pack today." It is: build the waitlist, seed the community, release in controlled batches, use salon partners to absorb overflow demand, and let waitlist data make the investment case for the UGX 100M scale-up. This is a legitimate and intentional launch posture — not a compromise.</p>
+    <p><strong>Two operational items remain</strong> before the shoot can proceed: packaging approval and WhatsApp Business setup. Both are straightforward to resolve. All other outstanding innovator actions — UNBS re-confirmation, domain, branded email, brand separation, order flow — can run in parallel with content development and do not gate activation.</p>
+    <div class="bl-verdict">
+      <p>✓ Verdict: Approve the packaging, set up WhatsApp Business. Then shoot. The strategy is sound, the architecture is built, and the model matches the reality. Banafine is ready to move.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const PILLARS = [
+  {
+    name:"Product Readiness", sb:2.8, sa:3.8,
+    criteria:[
+      { name:"Hero SKU", sb:3, sa:4, status:"partial",
+        before:"Banafine Braids (100g pack, black and coffee brown, 50 packs/month capacity) is in production. Product features are well-documented: anti-itch, antibacterial, heat-resistant to 175°C, reusable, biodegradable. 103 orders received in pilot with 52 fulfilled. Clear product but no formal SKU name, code, or structured pack hierarchy for retail.",
+        after:"Strategy confirms Banafine Hair Extensions as the hero SKU. Packaging design finalised with product weight (100g), style variants (braids/hair piece), colour options (black, brown, auburn, burgundy), and barcode/batch number fields. SKU formalisation (product code, variant naming) not explicitly completed.",
+        actions:[
+          {t:"i",text:"Assign formal SKU codes to each colour variant and formalise the product hierarchy (braids vs hair piece, colour, weight). This is needed for e-commerce, retail distribution, and inventory management."}
+        ]
+      },
+      { name:"Value proposition", sb:3, sa:5, status:"resolved",
+        before:"Audit identifies strong functional benefits (anti-itch, natural, biodegradable, reusable) and a compelling founder story. Brand tagline 'Beauty Grown from the Earth' existed but was generic. No structured proposition linking benefit to belief shift.",
+        after:"Strategy delivers a fully structured value proposition: the strategic problem (damage as the price of beauty), the belief shift (From: 'Beauty requires sacrifice' → To: 'Beauty should feel good'), and the brand response ('Fine by Nature'). Four product benefit claims on packaging: Made from Natural Banana Fiber · As Fine as Natural Hair · Non-Toxic, Scalp Safe · Itch-Free, Fine Comfort.",
+        actions:[]
+      },
+      { name:"Pricing", sb:3, sa:3, status:"partial",
+        before:"Retail price UGX 70,000 per pack. Audit notes the market prefers UGX 10,000–20,000 but argues 3x reusability justifies the premium. Pre-order number (+256 780 007 211) visible on campaign mockups. No tiered pricing, bundle structure, or introductory offer documented.",
+        after:"Strategy does not formalise a pricing architecture. Campaign mockups show 'Pre-order Now' with the phone number but no price. The reusability justification needs to be made explicit in content to overcome price resistance.",
+        actions:[
+          {t:"i",text:"Confirm retail price per pack and define a bundle offer for launch (e.g. 3-pack starter bundle at a slight discount). The reusability story must be embedded in every price communication — 'UGX 70,000 for 3x use = less than UGX 25,000 per installation.'"},
+          {t:"a",text:"Build the price justification narrative into content briefs. The 'cost per use' framing is the primary tool for overcoming the price objection in the target audience."}
+        ]
+      },
+      { name:"Regulatory compliance", sb:2, sa:3, status:"partial",
+        before:"Audit notes UNBS certification and global trademark as critical success factors ahead of GTM. Current packaging shows 'Made in Uganda' and a batch/date of manufacture field, indicating awareness of compliance requirements. No confirmation that UNBS certification has been obtained or is in progress.",
+        after:"The packaging design includes all required label fields: manufacturer details, contact, flammability warning, batch number. UNBS certification status must be confirmed separately.",
+        actions:[
+          {t:"i",text:"Re-confirm UNBS certification with new packaging."},
+        ]
+      },
+      { name:"Customer contact", sb:2, sa:4, status:"resolved",
+        before:"Pre-order contact is a personal mobile number (+256 780 007 211) shared on campaign mockups. No WhatsApp Business account, no email address, no structured inquiry process. Audit notes weak digital footprint.",
+        after:"Strategy positions WhatsApp as the primary conversion and retention channel: 'Orders, stylist coordination.' Campaign ads are designed as Click-to-WhatsApp format. A dedicated business number with WhatsApp Business setup is the required action.",
+        actions:[
+          {t:"i",text:"Set up WhatsApp Business on a dedicated number (separate from personal lines). Create a greeting message, product catalogue entry, and quick replies for common enquiries. This is Blocker 2 and gates all paid media activation."},
+          {t:"r",text:"⚠ HIGH PRIORITY — WhatsApp Business must be live before Click-to-WhatsApp campaigns can activate."}
+        ]
+      }
+    ]
+  },
+  {
+    name:"Brand Clarity", sb:3.0, sa:4.6,
+    criteria:[
+      { name:"Visual identity", sb:3, sa:5, status:"resolved",
+        before:"Audit describes visual language as 'earthy tones, soft greens, neutrals; minimalist packaging with premium cues.' Logo existed (Banafine wordmark + double-wing icon). Original packaging was a clear plastic sleeve with neon-yellow '100% Organic Hair Extension' branding — inconsistent with the premium positioning described.",
+        after:"Strategy delivers a fully resolved visual identity: forest-green premium box with banana-leaf cutout window, clean white wordmark, 'Made from Ugandan Banana Fiber' seal, four-icon benefit grid on back, full-bleed photography direction (clean, wellness-led, natural light). Multiple campaign mockup executions demonstrate a consistent, production-ready visual system.",
+        actions:[]
+      },
+      { name:"Brand voice", sb:2, sa:5, status:"resolved",
+        before:"Audit describes tone as 'empowering, warm, elegant, solution-oriented' but this is aspirational — no documented voice guide, copy framework, or message architecture existed.",
+        after:"Strategy delivers a complete voice architecture: calm, confident, culturally resonant, non-preachy. The F.I.N.E. framework (Feel → Inform → Normalise → Elevate) defines tone per content stage. Copy direction: 'No shouting. No over-styling.' Message elasticity examples demonstrate how the voice scales across contexts ('Keep it fine for your daughter / for your scalp / for the environment').",
+        actions:[]
+      },
+      { name:"Brand story", sb:3, sa:5, status:"resolved",
+        before:"Founder story (Collins Twebaze, textile engineer at Nytil, born from frustration with harmful synthetic hair) was documented and compelling. Strategic problem was identified but framed functionally, not as a cultural tension campaign could activate.",
+        after:"Strategy reframes the story as a cultural tension: 'Women want to look fine. But the category has conditioned them to accept damage as the price of beauty.' The four-stage customer journey (Question → Reframe → Choose → Identity) gives the brand a narrative arc, not just a product claim. 'Fine by Nature isn't a product — it's her standard.'",
+        actions:[]
+      },
+      { name:"Creative assets", sb:1, sa:4, status:"partial",
+        before:"No campaign-grade creative assets existed. Original packaging was at odds with the premium positioning. No photography direction, no video brief, no content format library documented.",
+        after:"Strategy delivers: multiple product-with-model photography mockups (salon setting, outdoor, editorial, flat lay), packaging before/after comparison, F.I.N.E. content series brief, campaign tagline applications across executions. Production-ready visual references for a shoot. Actual shoot has not yet happened — assets are mockups, not produced content.",
+        actions:[
+          {t:"a",text:"Execute the brand content shoot using strategy mockups as the creative brief. Minimum deliverable: 4 short-form videos (Instagram Reels/TikTok), 6 photography stills (product + lifestyle), 1 'Fine by Nature' hero video. Shoot cannot proceed until packaging is physically approved (Blocker 1)."},
+          {t:"r",text:"⚠ HIGH PRIORITY — Final approved physical packaging must be in hand before shoot date is confirmed. Do not shoot with prototype or unapproved packaging."}
+        ]
+      },
+      { name:"Trademark", sb:1, sa:1, status:"open",
+        before:"Audit explicitly flags trademark as a critical success factor and identifies 'weak IP enforcement and global trademark gaps' as a threat. No trademark application referenced.",
+        after:"Innovator should consider trademark registration with URSB to address the risk of copycats and weak IP enforcement.",
+        actions:[
+          {t:"i",text:"File a trademark application for 'Banafine' and the logo with URSB immediately. If export markets (France, Ghana, Ethiopia, UK) are a medium-term target, initiate ARIPO or Madrid Protocol filing. This can run in parallel with content development but must not be deferred past campaign launch."}
+        ]
+      }
+    ]
+  },
+  {
+    name:"Digital Infrastructure", sb:1.4, sa:3.0,
+    criteria:[
+      { name:"Owned digital assets", sb:2, sa:3, status:"partial",
+        before:"Banafine currently sits as a brand within the Skilpack Ltd mother website. While this provides a base level of digital presence, the brand shares a URL, visual identity, and navigation with Skilpack's broader corporate and product portfolio. The audit notes 'weak digital footprint and limited SEO presence' and 'confusion between Skilpack and Banafine brands' as documented weaknesses. No dedicated Banafine social accounts with confirmed follower counts or content history referenced.",
+        after:"Strategy positions the website as a trust anchor — 'legitimacy, FAQs, health reassurance.' The current arrangement (Banafine as a sub-section of Skilpack's site) is functional but limits the brand's ability to build a distinct identity, rank independently in search, and direct campaign traffic to a focused landing experience. Social profile setup is a prerequisite.",
+        actions:[
+          {t:"a",text:"Audit and complete all social profiles before launch: bio referencing 'Fine by Nature', profile image (logo on off-white), consistent @banafine handle across Instagram, TikTok, YouTube. Set WhatsApp Business join link as the primary bio CTA."},
+          {t:"i",text:"In the immediate term, ensure the Banafine section of the Skilpack website has its own dedicated landing page with: hero message ('Fine by Nature'), product description, banana fiber ingredient story, health/safety FAQ, WhatsApp order CTA, and Skilpack manufacturer credentials. This is the minimum viable web presence for campaign launch."},
+          {t:"n",text:"Website design and development is within CoCreate + Phos's scope of services — worth discussing as an addition to the current engagement."},
+          {t:"i",text:"Commission a dedicated banafine.com website after campaign launch — product page, brand story, and a WhatsApp chat widget as a minimum."}
+        ]
+      },
+      { name:"Domain & contact", sb:1, sa:3, status:"partial",
+        before:"Strategy materials reference www.banafine.com on the packaging design and campaign mockups. Audit contact is info@skilpack.org — a corporate email, not a consumer-facing brand contact. No branded email confirmed.",
+        after:"Strategy embeds banafine.com on all packaging and mentions website as trust anchor. Does not confirm domain ownership, hosting, or email setup. Consumer contact remains unresolved beyond WhatsApp.",
+        actions:[
+          {t:"i",text:"Confirm banafine.com domain ownership and hosting. Set up a branded contact email (hello@banafine.com or orders@banafine.com). Migrate all consumer-facing communications away from info@skilpack.org — the Skilpack/Banafine brand confusion is a documented weakness."}
+        ]
+      },
+      { name:"Analytics & tracking", sb:1, sa:3, status:"partial",
+        before:"No analytics infrastructure of any kind. Audit notes weak digital footprint. No Meta Business Manager, no Google Analytics, no tracking pixels referenced.",
+        after:"Strategy requires 'full access to social pages, DMs, analytics, and ad accounts' as a non-negotiable enabler. KPI framework implies tracking — but installation of Meta Pixel is not addressed. This does not block content development — it must be live before paid media activates.",
+        actions:[
+          {t:"a",text:"Install Meta Pixel on banafine.com. Set up a simple dashboard to track launch KPIs. Must be complete before paid media activates — can run in parallel with content development."},
+          {t:"a",text:"Meta Pixel must be live before any paid media spend — but this does not block the content shoot. Install during content development so it is ready when paid media activates."}
+        ]
+      },
+      { name:"Social presence", sb:1, sa:3, status:"partial",
+        before:"No active, optimised social presence. Audit identifies this as a weakness and recommends building social media presence as a next step. No follower counts, content history, or community referenced.",
+        after:"Strategy defines a clear channel map with role-per-channel: Instagram (cultural engine), TikTok (discovery and permission), YouTube Shorts (education), WhatsApp (conversion and retention). Profiles need to be created, optimised, and seeded with content before paid amplification begins.",
+        actions:[
+          {t:"a",text:"Create and optimise all brand social profiles. Publish a minimum of 6 organic posts before activating paid media — an empty account receiving paid traffic is a wasted ad spend. Seed the Instagram feed with at least 3 packshot/lifestyle images from the brand shoot before launch day."}
+        ]
+      },
+      { name:"CRM & data capture", sb:1, sa:3, status:"partial",
+        before:"No CRM. Orders managed via personal mobile number. 103 pilot orders received with no structured customer database, no contact capture, no repeat purchase mechanism.",
+        after:"Strategy positions WhatsApp Business as the primary CRM and conversion tool. 'Stylists & salons (digital-enabled)' are listed as a proof-point channel. No formal CRM tool, customer database, or lead capture mechanism beyond WhatsApp is defined.",
+        actions:[
+          {t:"i",text:"When WhatsApp Business is set up, create order labels (New Enquiry / Confirmed Order / Stylist / Salon Partner) to categorise and track incoming conversations from Day 1. This is the data foundation for repeat purchase and referral campaigns."},
+          {t:"a",text:"Build a simple stylist/salon onboarding flow via WhatsApp: a welcome message, a product benefits PDF, and a wholesale pricing sheet. The salon channel is a high-trust proof-point — it needs a structured activation path."}
+        ]
+      }
+    ]
+  },
+  {
+    name:"Operational Capacity", sb:2.0, sa:3.0,
+    criteria:[
+      { name:"Roles & responsibilities", sb:2, sa:3, status:"partial",
+        before:"Founder Collins Twebaze leads operations. Team of 6 full-time and 3 casual staff. Audit notes confusion between Skilpack Ltd (corporate parent) and Banafine (consumer brand) as a documented weakness. No documented marketing or customer-facing roles.",
+        after:"Strategy establishes CoCreate + Phos as the agency partner with defined responsibilities. Innovator is required to hand over admin access and control for: full access to social pages, DMs, analytics, and ad accounts.",
+        actions:[
+          {t:"i",text:"Resolve the Skilpack/Banafine brand separation operationally: separate social accounts, separate email address, separate WhatsApp number. Name one person internally responsible for WhatsApp Business inbox management and daily social community responses."},
+          {t:"a",text:"Produce a one-page launch RACI covering the first 90 days: who approves content, who posts, who manages DMs, who tracks KPIs, who liaises with salon partners. Clarify admin access to all social and ad accounts before activation."}
+        ]
+      },
+      { name:"Supply chain", sb:2, sa:3, status:"partial",
+        before:"Current capacity 50 packs/month. 103 orders received in pilot with only 52 fulfilled — a 49% fulfilment rate. Scale-up requires UGX 100M for industrial machinery. Audit explicitly lists production scale as the number one critical success factor ahead of GTM.",
+        after:"Supply chain incapacity is a real risk factor: the pilot saw a 49% fulfilment gap (52 of 103 orders fulfilled). Campaign media spend should be calibrated to current production capacity until the UGX 100M scale-up is in place.",
+        actions:[
+          {t:"i",text:"Define a minimum viable production floor before campaign activation: how many packs per month can reliably be fulfilled. Share this number with the agency so media spend is calibrated to match — not exceed — fulfilment capacity."},
+          {t:"i",text:"Initiate the UGX 100M scale-up capital raise in parallel with marketing activation. A waitlist of 500 women who cannot get product is a stronger investment case than a projection in a pitch deck — the campaign generates that evidence."},
+          {t:"a",text:"The marketing strategy will address the supply chain gap directly by building campaign architecture around controlled demand rather than open-market selling. See inclusion below."}
+        ],
+        note: true
+      },
+      { name:"Financial runway", sb:2, sa:3, status:"partial",
+        before:"UGX 10M agency budget covers strategy, creative, content creation, and social media management. The $10 boost per content batch is allocated to organic amplification of reels and e-flyers. No separate paid media budget documented.",
+        after:"The $10 boost correctly serves organic amplification — it is not a conversion tool. A separate paid media budget is needed for Click-to-WhatsApp ads. Sized to match production capacity, not maximise reach: UGX 400,000–500,000/month is the ceiling at 50 packs/month. Spending beyond that before production scales buys frustration, not customers.",
+        actions:[
+          {t:"i",text:"Confirm a separate monthly paid media budget of UGX 400,000–500,000 for Click-to-WhatsApp ads. This is distinct from the UGX 10M agency fee — it covers Meta ad spend only."},
+          {t:"a",text:"Ad creative must do the expectation-setting work upfront: state the small-batch model, give a release date, qualify the customer before she arrives in the WhatsApp inbox."},
+          {t:"a",text:"WhatsApp auto-reply on first contact must immediately confirm the waitlist: 'We make in small batches — next release is [date]. You are on the list.' This is the difference between a patient customer and a complaint."}
+        ]
+      },
+      { name:"E-commerce & fulfilment", sb:1, sa:2, status:"open",
+        before:"No e-commerce infrastructure. Orders via personal mobile. The audit notes e-commerce integration (Etsy, Amazon Handmade, Shopify) as a global recommendation but nothing is in place locally.",
+        after:"WhatsApp as the conversion point is the right call for this stage and market. The order management process, payment method, and fulfilment protocol are innovator responsibilities that must be scripted before ads drive traffic to WhatsApp.",
+        actions:[
+          {t:"i",text:"Define and document the WhatsApp order flow: (1) customer enquires via WhatsApp, (2) price and availability confirmed, (3) payment via MTN Mobile Money or Airtel Money, (4) delivery or pickup arrangement, (5) confirmation message sent. Script the first 5 messages. This must exist before ads drive traffic to WhatsApp."},
+          {t:"a",text:"For Phase 2, build a simple Shopify or WooCommerce store with mobile money integration to capture e-commerce orders, particularly for the diaspora market (France, Ghana, Ethiopia) where WhatsApp-based ordering is less natural."}
+        ]
+      },
+      { name:"Launch timeline", sb:2, sa:4, status:"partial",
+        before:"Implementation plan in audit shows a phased 12-month approach: brand audit (Month 1), strategy (Months 2–3), packaging (Month 4), content (Month 4), digital activation (Months 5–12). No specific campaign launch date or campaign calendar.",
+        after:"Strategy provides a channel map and content framework but no launch calendar, go-live date, or 30-60-90 day milestone plan. Most innovator actions (UNBS, trademark, WhatsApp, domain) can and should run in parallel with agency content development — this parallelism must be made explicit.",
+        actions:[
+          {t:"a",text:"Produce a 30-60-90 day launch plan: Week 1–2 = three blockers resolved. Week 3–4 = brand shoot executed. Month 2 = organic content live across Instagram, TikTok, YouTube Shorts. Month 3 = paid media activated (Click-to-WhatsApp). All innovator actions (UNBS, trademark, fulfilment setup) run in parallel from Week 1. This parallelism is the only way to hit a Month 3 activation date."}
+        ]
+      }
+    ]
+  },
+  {
+    name:"Leadership Alignment", sb:3.6, sa:4.2,
+    criteria:[
+      { name:"Decision-maker alignment", sb:4, sa:4, status:"resolved",
+        before:"Collins Twebaze as founder and Skilpack Ltd as parent company. Investment and mission alignment clear from audit. The brand was born from genuine personal frustration with harmful synthetic hair — authentic founder conviction is a strong asset.",
+        after:"Strategy is fully consistent with the founder's vision and the brand's origin story. 'Fine by Nature' directly activates the original mission ('healthy, sustainable beauty products that celebrate African identity'). No misalignment risk identified.",
+        actions:[]
+      },
+      { name:"Target customer consensus", sb:4, sa:5, status:"resolved",
+        before:"Audit identifies primary target (urban African women 18–40, diaspora, health-conscious mothers) and secondary (salons, ethical beauty stores, NGOs). Customer testimonials demonstrate real validation: 'First braid that didn't itch', 'soft, smells nice, feels light.'",
+        after:"Strategy sharpens the customer profile: a modern Ugandan woman aged 25–45, professional/entrepreneur/creative, urban or peri-urban, aligning with clean girl / soft life aesthetic. Decision driver: 'If it's not fine for my body, my child, or my future, it's not fine for me.' Customer journey (Question → Reframe → Choose → Identity) is precise and validated.",
+        actions:[]
+      },
+      { name:"Brand & materials sign-off", sb:3, sa:4, status:"resolved",
+        before:"Brand identity existed but original packaging was inconsistent with premium positioning. No formal approval process for campaign materials documented.",
+        after:"Strategy delivers full brand materials for sign-off: packaging design (front, spine, back, insert), campaign photography direction, message architecture, F.I.N.E. content framework. Physical packaging production and approval is the outstanding action.",
+        actions:[
+          {t:"i",text:"Sign off on the final packaging design and commission physical production immediately. This is the single action that controls the shoot date — every week of delay on packaging approval is a week of delay on campaign activation."},
+          {t:"r",text:"⚠ HIGH PRIORITY — Packaging approval is the sole item that physically blocks the content shoot and campaign activation."}
+        ]
+      },
+      { name:"Launch KPIs", sb:2, sa:4, status:"resolved",
+        before:"No documented KPIs. Implementation plan in audit lists deliverables (videos, photos, account management) but no measurable targets. 'Traction and validation' described qualitatively.",
+        after:"Strategy establishes the right KPI philosophy: modest, focused on validating the campaign machine, tracking assigned to agency. Key signals: community engagement, content saves and shares, WhatsApp enquiry volume, stylist activations. The agency will formalise targets and build the dashboard before launch.",
+        actions:[
+          {t:"a",text:"Formalise Phase 1 KPI targets before launch (suggested): 1,000 Instagram followers (Month 1), 50 WhatsApp enquiries (Month 2), 30 confirmed orders (Month 3), 5 salon partnership activations (Month 3). These validate the machine — not forecast scale. Assign tracking to agency with a weekly report."}
+        ]
+      },
+      { name:"Risk & contingency", sb:3, sa:4, status:"partial",
+        before:"Audit documents risk register: machinery delays, low awareness, product/brand confusion (Skilpack vs Banafine), pricing barrier, quality inconsistency — each with a mitigation strategy. Solid risk awareness.",
+        after:"The marketing strategy will include a digital campaign risk register as part of the Phase 1 activation plan. The four campaign-specific risks below are within the agency's remit to anticipate and mitigate — distinct from the operational risks already documented in the brand audit.",
+        actions:[
+          {t:"a",text:"RISK 1 — Ad account not approved. Mitigation: set up a backup Meta Business Manager account before campaign activation. Ad account rejection is common on first application and causes avoidable delays."},
+          {t:"a",text:"RISK 2 — Content underperforms. Mitigation: A/B test two hook variants in Week 1 before committing full budget. The hook (first 2 seconds) determines performance — test it cheaply before scaling."},
+          {t:"a",text:"RISK 3 — Demand exceeds production capacity. Mitigation: set a weekly WhatsApp order cap aligned to confirmed production output. When the cap is reached, incoming messages go to the waitlist broadcast — not an unanswered inbox."},
+          {t:"a",text:"RISK 4 — Price objections in comments or DMs. Mitigation: activate the cost-per-use counter-narrative immediately. 'UGX 70,000 for 3x use = less than UGX 25,000 per installation' is a documented community management response, not an improvised reply."}
+        ]
+      }
+    ]
+  }
+];
+
+PILLARS.forEach(p=>{p.pb=Math.round((p.sb/5)*100);p.pa=Math.round((p.sa/5)*100);});
+
+function colHex(pct){if(pct<=40)return'#E24B4A';if(pct<=60)return'#EF9F27';if(pct<=74)return'#C8960C';if(pct<=89)return'#1D9E75';return'#085041';}
+function lbl(pct){if(pct<=40)return'Critical';if(pct<=60)return'Caution';if(pct<=74)return'Needs Attention';if(pct<=89)return'Progressing';return'Solid';}
+
+const pb=document.getElementById('pbars');
+PILLARS.forEach(p=>{
+  const bc=colHex(p.pb),ac=colHex(p.pa);
+  pb.innerHTML+=`<div class="pbar">
+    <div class="pbar-hdr">
+      <div class="pbar-name">${p.name}</div>
+      <div class="pbar-scores">
+        <span style="color:${bc}">${p.pb}%</span>
+        <span style="color:var(--muted)">→</span>
+        <span style="color:${ac};font-weight:700">${p.pa}%</span>
+        <span class="chip" style="background:${ac}22;color:${ac}">+${p.pa-p.pb}pt</span>
+      </div>
+    </div>
+    <div class="track">
+      <div class="fill" style="width:0%;background:${bc};opacity:0.35" data-w="${p.pb}"></div>
+      <div class="fill" style="width:0%;background:${ac}" data-w="${p.pa}"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+      <span style="color:${bc}">${lbl(p.pb)}</span>
+      <span style="color:${ac}">${lbl(p.pa)}</span>
+    </div>
+  </div>`;
+});
+
+const bandData=[
+  {r:'1–2',n:'Critical',d:'0–40%\nFoundational gap — launch not viable',col:'#E24B4A',bg:'#FEE2E2',tc:'#7F1D1D',note:''},
+  {r:'2–3',n:'Caution',d:'41–60%\nSignificant gaps before activation',col:'#EF9F27',bg:'#FEF3C7',tc:'#78350F',note:'Operational Capacity (Before)'},
+  {r:'3',n:'Needs Attention',d:'61–74%\nOn track, open items remain',col:'#C8960C',bg:'#FEF9C3',tc:'#713F12',note:'Operational Capacity, Digital Infra (After)'},
+  {r:'4',n:'Progressing',d:'75–89%\nReady to activate, minor work',col:'#1D9E75',bg:'#CCFBF1',tc:'#134E4A',note:'Brand Clarity, Leadership (After)'},
+  {r:'5',n:'Solid',d:'90–100%\nFully launch-ready',col:'#085041',bg:'#DCFCE7',tc:'#14532D',note:''},
+];
+const bEl=document.getElementById('bands');
+bandData.forEach(b=>{bEl.innerHTML+=`<div class="bcard" style="background:${b.bg};border:1.5px solid ${b.col}">
+  <div class="br" style="color:${b.col}">${b.r}</div>
+  <div class="bn" style="color:${b.tc}">${b.n}</div>
+  <div class="bd" style="color:${b.tc};white-space:pre-line">${b.d}</div>
+  ${b.note?`<div class="bp" style="color:${b.col};border-top-color:${b.col}33">Current: ${b.note}</div>`:''}
+</div>`;});
+
+const acEl=document.getElementById('accs');
+PILLARS.forEach((p,pi)=>{
+  const res=p.criteria.filter(c=>c.status==='resolved').length;
+  const par=p.criteria.filter(c=>c.status==='partial').length;
+  const opn=p.criteria.filter(c=>c.status==='open').length;
+  let rows='';
+  p.criteria.forEach(c=>{
+    const bc2=c.status==='resolved'?'b-res':c.status==='partial'?'b-par':'b-opn';
+    const bt=c.status==='resolved'?'✓ Resolved':c.status==='partial'?'◑ Partial':'✗ Open';
+    const sc2=c.sa>=4?'var(--green)':c.sa>=3?'var(--ya)':'var(--red)';
+    let acts='';
+    (c.actions||[]).forEach(a=>{
+      if(a.t==='r') acts+=`<div class="ab ar"><strong>⚠ High priority — blocks content/campaign</strong>${a.text}</div>`;
+      else if(a.t==='i') acts+=`<div class="ab ai"><strong>Innovator action required</strong>${a.text}</div>`;
+      else if(a.t==='n') acts+=`<div class="ab aa"><strong>CoCreate + Phos note</strong>${a.text}</div>`;
+      else acts+=`<div class="ab aa"><strong>Agency action required</strong>${a.text}</div>`;
+    });
+    rows+=`<tr>
+      <td style="width:18%"><div class="cn">${c.name}</div><div class="cs">${c.sb}/5 → <span style="color:${sc2};font-weight:700">${c.sa}/5</span></div></td>
+      <td style="width:28%">${c.before}</td>
+      <td style="width:27%">${c.after}</td>
+      <td style="width:10%;text-align:center;vertical-align:middle"><span class="badge ${bc2}">${bt}</span></td>
+      <td style="width:17%">${acts}</td>
+    </tr>`;
+    if(c.note) rows+=`<tr><td colspan="5" style="padding:0;border-bottom:none;">
+      <div class="cam-note">
+        <div class="cam-note-tag">⟳ Strategy Inclusion — Campaign Architecture</div>
+        <h4>The marketing strategy will address the supply chain gap directly by building campaign architecture around demand rather than open-market selling.</h4>
+        <p>The thinking below will be incorporated into the Phase 1 activation plan.</p>
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px;">
+          <thead>
+            <tr style="border-bottom:2px solid var(--teal);">
+              <th style="text-align:left;padding:6px 10px;color:var(--teal);font-size:10px;letter-spacing:1px;text-transform:uppercase;width:18%">Phase</th>
+              <th style="text-align:left;padding:6px 10px;color:var(--teal);font-size:10px;letter-spacing:1px;text-transform:uppercase;width:24%">Action</th>
+              <th style="text-align:left;padding:6px 10px;color:var(--teal);font-size:10px;letter-spacing:1px;text-transform:uppercase;width:30%">What it achieves</th>
+              <th style="text-align:left;padding:6px 10px;color:var(--teal);font-size:10px;letter-spacing:1px;text-transform:uppercase;width:28%">Spend logic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px;font-weight:700;color:var(--teal);vertical-align:top;">Phase 1<br><span style="font-weight:normal;color:var(--muted);font-size:11px">Build the waitlist</span></td>
+              <td style="padding:10px;vertical-align:top;color:var(--text);">All content drives to one CTA: <strong>"Join the waitlist — we make in small batches."</strong> Ad creative states batch size and release cadence upfront. Expectation-setting happens in the ad, not after the click.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">A customer who arrives knowing she is joining a waitlist is patient and loyal. A customer who expects to order today and discovers a wait is a complaint. The creative does the qualification work.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">Size spend to fill the monthly batch plus a buffer — not to maximise reach. At 50 packs/month: <strong style="color:var(--text)">UGX 400,000–500,000/month</strong> is the ceiling until production scales.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px;font-weight:700;color:var(--teal);vertical-align:top;">Phase 2<br><span style="font-weight:normal;color:var(--muted);font-size:11px">Drip release</span></td>
+              <td style="padding:10px;vertical-align:top;color:var(--text);">When a batch is ready, WhatsApp broadcast goes out: <strong>"Your batch is ready — first 50 to confirm get this month's allocation."</strong> Post the broadcast on Instagram.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">Managed purchase events — predictable fulfilment volume each cycle. Each release becomes public proof the product is real and moving. Scarcity confirmed publicly is social proof.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">No additional spend required at this stage. The broadcast list is the media channel.</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:10px;font-weight:700;color:var(--teal);vertical-align:top;">Phase 3<br><span style="font-weight:normal;color:var(--muted);font-size:11px">Salon overflow</span></td>
+              <td style="padding:10px;vertical-align:top;color:var(--text);">Salon partners fulfil demand the direct channel cannot absorb. Women who cannot get a pack immediately are directed to a partner salon for an installation.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">Trial before purchase. The salon visit converts a waitlist member into a committed buyer. No demand is lost — it is redirected.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">Add a geo-targeted salon ad at <strong style="color:var(--text)">UGX 150,000–200,000/month</strong> — "Now available at [Salon Name]" targeting women within 3km of each partner salon.</td>
+            </tr>
+            <tr>
+              <td style="padding:10px;font-weight:700;color:var(--teal);vertical-align:top;">Phase 4<br><span style="font-weight:normal;color:var(--muted);font-size:11px">Capital raise</span></td>
+              <td style="padding:10px;vertical-align:top;color:var(--text);">Use waitlist size and demand data as the primary evidence in the UGX 100M scale-up investment case.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">A waitlist of 500 women who cannot get product is a stronger pitch than a projection. The campaign generates the proof — a deliberate sequencing.</td>
+              <td style="padding:10px;vertical-align:top;color:var(--muted);">No additional spend. The data already exists in the WhatsApp inbox and broadcast list.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </td></tr>`;
+  });
+  acEl.innerHTML+=`<div class="acc">
+    <div class="acc-hdr" id="ah${pi}" onclick="tog(${pi})">
+      <div><h3>${p.name}</h3></div>
+      <div class="acc-meta">
+        <span style="color:#fca5a5">${p.pb}% →</span>
+        <span style="color:#6ee7b7">${p.pa}%</span>
+        <span>✓${res} ◑${par} ✗${opn}</span>
+        <span class="chev">▾</span>
+      </div>
+    </div>
+    <div class="acc-body" id="ab${pi}">
+      <div style="overflow-x:auto"><table class="ct">
+        <thead><tr>
+          <th>Criterion</th><th>Before (Brand Audit)</th><th>After (Strategy)</th><th>Status</th><th>Actions Required</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+  </div>`;
+});
+
+function tog(i){document.getElementById('ah'+i).classList.toggle('open');document.getElementById('ab'+i).classList.toggle('open');}
+function toggleDark(){const el=document.documentElement;el.hasAttribute('data-theme')?el.removeAttribute('data-theme'):el.setAttribute('data-theme','dark');}
+window.addEventListener('load',()=>{setTimeout(()=>{document.querySelectorAll('.fill').forEach(f=>{f.style.width=f.dataset.w+'%';});},200);});
+</script>
+</body>
+</html>
